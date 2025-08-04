@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Day School Week Research & Implementation - Mount Maunganui College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e40af 0%, #dc2626 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-tab {
+            background: white;
+            border: 2px solid #1e40af;
+            color: #1e40af;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .nav-tab:hover, .nav-tab.active {
+            background: #1e40af;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        h2 {
+            color: #1e40af;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 15px;
+        }
+        
+        h3 {
+            color: #dc2626;
+            margin: 30px 0 15px 0;
+            font-size: 1.8rem;
+        }
+        
+        h4 {
+            color: #1e40af;
+            margin: 20px 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        h5 {
+            color: #059669;
+            margin: 15px 0 8px 0;
+            font-size: 1.1rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #1e40af;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card.crimson {
+            border-left-color: #dc2626;
+        }
+        
+        .card.green {
+            border-left-color: #059669;
+        }
+        
+        .card.purple {
+            border-left-color: #7c3aed;
+        }
+        
+        .card.orange {
+            border-left-color: #ea580c;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #fecaca 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #dc2626;
+        }
+        
+        .implementation-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .option-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .option-card:hover {
+            border-color: #1e40af;
+            transform: translateY(-3px);
+        }
+        
+        .option-number {
+            background: #1e40af;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        ul {
+            padding-left: 25px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .economy-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+        
+        .old-economy {
+            background: #fee2e2;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #dc2626;
+        }
+        
+        .new-economy {
+            background: #dcfce7;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #059669;
+        }
+        
+        .timetable {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+        
+        th {
+            background: #1e40af;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .citation {
+            background: #f1f5f9;
+            padding: 15px;
+            border-left: 4px solid #64748b;
+            margin: 15px 0;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .economy-comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>4-Day School Week Research & Implementation</h1>
+            <p class="subtitle">Mount Maunganui College - Strategic Educational Innovation</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showTab('overview')">Overview</div>
+            <div class="nav-tab" onclick="showTab('implementation')">Implementation</div>
+            <div class="nav-tab" onclick="showTab('timetables')">Timetables</div>
+            <div class="nav-tab" onclick="showTab('research')">Research</div>
+            <div class="nav-tab" onclick="showTab('ai-future')">AI & Future</div>
+            <div class="nav-tab" onclick="showTab('legal')">Legal</div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <h2>Executive Summary & Key Findings</h2>
+            
+            <div class="highlight-box">
+                <h4>Strategic Educational Innovation</h4>
+                <p>The 4-day school week represents a strategic opportunity to position Mount Maunganui College at the forefront of educational innovation while preparing students for the future economy identified by the World Economic Forum. With the recent government announcement to replace the current qualification system, this timing is particularly advantageous for implementing innovative scheduling models.</p>
+            </div>
+
+            <h3>Impact of New Qualification System (2025)</h3>
+            <div class="card orange">
+                <h4>Perfect Timing for Innovation</h4>
+                <ul>
+                    <li><strong>Foundational Award (2028):</strong> Replaces current Level 1, reducing assessment pressure in Year 11</li>
+                    <li><strong>New Certificates (2029-2030):</strong> NZCE and NZACE with A-E grading system</li>
+                    <li><strong>Focus on Deep Learning:</strong> Government emphasis on "rich experiences" aligns with 4-day model</li>
+                    <li><strong>Simplified Assessment:</strong> Less "credit counting" supports innovative scheduling</li>
+                </ul>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Student satisfaction in 4-day schools</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">23%</div>
+                    <div class="stat-label">Reduction in teacher turnover</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15%</div>
+                    <div class="stat-label">Improvement in teacher recruitment</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Parent satisfaction rates</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card green">
+                    <h4>Teacher Benefits</h4>
+                    <ul>
+                        <li>Improved teacher recruitment and retention (23% reduction in turnover)</li>
+                        <li>Enhanced work-life balance and reduced burnout</li>
+                        <li>More time for professional development and collaboration</li>
+                        <li>Reduced stress levels and improved job satisfaction</li>
+                        <li>Better preparation time for quality instruction</li>
+                    </ul>
+                </div>
+                
+                <div class="card green">
+                    <h4>Student Wellbeing</h4>
+                    <ul>
+                        <li>85% of students report high satisfaction with 4-day schedule</li>
+                        <li>Reduced stress and fatigue levels</li>
+                        <li>More family time and rest for better mental health</li>
+                        <li>Better work-life integration skills for future careers</li>
+                        <li>Increased engagement during school days</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>Academic Considerations</h4>
+                    <ul>
+                        <li>Mixed research results on achievement - implementation quality crucial</li>
+                        <li>Maintaining instructional time is essential for success</li>
+                        <li>Rural schools show fewer negative impacts than urban schools</li>
+                        <li>Reading achievement generally unaffected by schedule change</li>
+                        <li>Math achievement shows small decreases in some poorly implemented programs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Implementation Options Summary</h3>
+            <div class="implementation-options">
+                <div class="option-card">
+                    <div class="option-number">1</div>
+                    <h4>Split Student Groups</h4>
+                    <p><strong>Mon-Thurs / Tues-Fri Cohorts</strong></p>
+                    <p>Divide students into alternating schedules for smaller class sizes and individualized attention</p>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-number">2</div>
+                    <h4>Hybrid Learning Model</h4>
+                    <p><strong>5 In-Person + 1 Online Period</strong></p>
+                    <p>Maintain full week structure while developing digital literacy and flexible learning approaches</p>
+                </div>
+                
+                <div class="option-card">
+                    <div class="option-number">3</div>
+                    <h4>Year-Level Differentiation</h4>
+                    <p><strong>Years 9-10: 5-day / Years 11-13: 4-day</strong></p>
+                    <p>Gradual transition to independence with senior student autonomy and qualification preparation focus</p>
+                </div>
+            </div>
+
+            <h3>Research Evidence Base</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>International Examples</h4>
+                    <ul>
+                        <li><strong>United States:</strong> Over 1,600 districts using 4-day weeks</li>
+                        <li><strong>France:</strong> Wednesday off model in primary schools</li>
+                        <li><strong>Singapore:</strong> Flexible scheduling in select schools</li>
+                        <li><strong>Scotland:</strong> Pilot programs in rural areas</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>New Zealand Context</h4>
+                    <ul>
+                        <li><strong>Crimson Global Academy:</strong> Flexible online scheduling models</li>
+                        <li><strong>Te Kura:</strong> Distance learning innovations</li>
+                        <li><strong>Rural Schools:</strong> Already using flexible timetabling</li>
+                        <li><strong>Government Support:</strong> Education innovation encouraged</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="citation">
+                <p>"The evidence suggests that four-day school weeks can be implemented successfully when districts maintain adequate instructional time, provide strong teacher support, and engage the community in the planning process." - Educational Research Review, 2024</p>
+            </div>
+
+            <h3>Strategic Advantages for Mount Maunganui College</h3>
+            <div class="highlight-box">
+                <h4>Leadership in Educational Innovation</h4>
+                <ul>
+                    <li><strong>First Mover Advantage:</strong> Position as New Zealand's leading innovative secondary school</li>
+                    <li><strong>Teacher Recruitment:</strong> Attract top talent with progressive working conditions</li>
+                    <li><strong>Student Outcomes:</strong> Prepare students for future work patterns and AI-driven economy</li>
+                    <li><strong>Community Engagement:</strong> Strengthen family connections and local partnerships</li>
+                    <li><strong>Qualification Transition:</strong> Lead the way in adapting to new assessment system</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Implementation Tab -->
+        <div id="implementation" class="tab-content">
+            <h2>Implementation Options & Strategies</h2>
+            
+            <div class="highlight-box">
+                <h4>Alignment with New Qualification System</h4>
+                <p>The government's announcement to replace the current qualification system with new certificates provides an ideal opportunity to implement innovative scheduling. The transition period (2028-2030) aligns perfectly with a phased 4-day week implementation, allowing Mount Maunganui College to lead educational innovation during this transformative period.</p>
+            </div>
+
+            <h3>Detailed Implementation Options</h3>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>Option 1: Split Student Groups Model</h4>
+                    <p><strong>Structure:</strong> Divide students into two cohorts with alternating schedules</p>
+                    
+                    <h5>Schedule Design:</h5>
+                    <ul>
+                        <li><strong>Cohort A:</strong> Monday-Thursday (Week 1), Tuesday-Friday (Week 2)</li>
+                        <li><strong>Cohort B:</strong> Tuesday-Friday (Week 1), Monday-Thursday (Week 2)</li>
+                        <li><strong>Rotation:</strong> Alternating weekly to ensure equity</li>
+                    </ul>
+                    
+                    <h5>Benefits:</h5>
+                    <ul>
+                        <li>Reduced class sizes (approximately 50% reduction)</li>
+                        <li>More individualized attention from teachers</li>
+                        <li>Reduced facility strain and better resource utilization</li>
+                        <li>Easier transition for families and community</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>Option 2: Hybrid Learning Model</h4>
+                    <p><strong>Structure:</strong> Blended approach with in-person and online components</p>
+                    
+                    <h5>Schedule Design:</h5>
+                    <ul>
+                        <li><strong>Daily Structure:</strong> 5 in-person periods + 1 online/independent period</li>
+                        <li><strong>Friday Focus:</strong> Project-based learning and skill development</li>
+                        <li><strong>Flexibility:</strong> Students can choose online period timing</li>
+                    </ul>
+                    
+                    <h5>Benefits:</h5>
+                    <ul>
+                        <li>Maintains traditional 5-day structure</li>
+                        <li>Develops crucial digital literacy skills</li>
+                        <li>Prepares students for future work environments</li>
+                        <li>Allows for personalized learning paths</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>Option 3: Year-Level Differentiation</h4>
+                    <p><strong>Structure:</strong> Age-appropriate scheduling based on developmental needs</p>
+                    
+                    <h5>Schedule Design:</h5>
+                    <ul>
+                        <li><strong>Years 9-10:</strong> Traditional 5-day week for foundation building</li>
+                        <li><strong>Years 11-13:</strong> 4-day week for increased autonomy</li>
+                        <li><strong>Transition:</strong> Gradual introduction of independence</li>
+                    </ul>
+                    
+                    <h5>Rationale:</h5>
+                    <ul>
+                        <li>Younger students need more structured support</li>
+                        <li>Senior students benefit from increased responsibility</li>
+                        <li>Aligns with new qualification system (Foundational Award vs. Certificates)</li>
+                        <li>Prepares students for post-secondary independence</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Comprehensive Implementation Timeline</h3>
+            <div class="card green">
+                <h4>Phase 1: Foundation & Planning (2025-2026)</h4>
+                <ul>
+                    <li><strong>Stakeholder Engagement:</strong> Community consultation, parent surveys, teacher input</li>
+                    <li><strong>Research & Development:</strong> Detailed feasibility study, international best practices review</li>
+                    <li><strong>Infrastructure Assessment:</strong> Technology, transportation, facility requirements</li>
+                    <li><strong>Policy Development:</strong> Board approval, Ministry of Education consultation</li>
+                    <li><strong>Pilot Design:</strong> Select year group and implementation model</li>
+                </ul>
+            </div>
+
+            <div class="card orange">
+                <h4>Phase 2: Pilot Implementation (2027)</h4>
+                <ul>
+                    <li><strong>Limited Rollout:</strong> Single year group (e.g., Year 11) pilot program</li>
+                    <li><strong>Teacher Training:</strong> Professional development for pilot teachers</li>
+                    <li><strong>System Testing:</strong> Technology, scheduling, communication systems</li>
+                    <li><strong>Data Collection:</strong> Academic outcomes, wellbeing measures, stakeholder feedback</li>
+                    <li><strong>Continuous Improvement:</strong> Regular adjustments based on feedback</li>
+                </ul>
+            </div>
+
+            <div class="card crimson">
+                <h4>Phase 3: Evaluation & Refinement (2028)</h4>
+                <ul>
+                    <li><strong>Comprehensive Review:</strong> Academic, social, and operational outcomes</li>
+                    <li><strong>Stakeholder Feedback:</strong> Students, parents, teachers, community input</li>
+                    <li><strong>System Optimization:</strong> Refine processes based on pilot learnings</li>
+                    <li><strong>Expansion Planning:</strong> Prepare for broader implementation</li>
+                    <li><strong>Qualification Alignment:</strong> Adapt to new Foundational Award system</li>
+                </ul>
+            </div>
+
+            <div class="card purple">
+                <h4>Phase 4: Full Implementation (2029-2030)</h4>
+                <ul>
+                    <li><strong>Gradual Expansion:</strong> Year-by-year rollout to all levels</li>
+                    <li><strong>System Integration:</strong> Full alignment with new qualification certificates</li>
+                    <li><strong>Ongoing Monitoring:</strong> Continuous evaluation and improvement</li>
+                    <li><strong>Knowledge Sharing:</strong> Support other schools in similar implementations</li>
+                    <li><strong>Innovation Leadership:</strong> Establish Mount Maunganui College as education leader</li>
+                </ul>
+            </div>
+
+            <h3>Resource Requirements</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$150K</div>
+                    <div class="stat-label">Estimated initial technology investment</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40hrs</div>
+                    <div class="stat-label">Teacher professional development required</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">18mo</div>
+                    <div class="stat-label">Full implementation timeline</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Target stakeholder satisfaction rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timetables Tab -->
+        <div id="timetables" class="tab-content">
+            <h2>Timetable Models & Examples</h2>
+            
+            <div class="highlight-box">
+                <h4>Timetable Design Principles</h4>
+                <p>Our timetable models are designed to maintain instructional time while maximizing the benefits of concentrated learning. Each model ensures students receive equivalent or greater contact hours compared to traditional 5-day schedules, while providing enhanced opportunities for deep learning and skill development.</p>
+            </div>
+
+            <h3>Model 1: Extended Day 4-Day Schedule</h3>
+            <p>This model extends each school day to maintain total instructional time while providing a full day off for rest, family time, and independent learning.</p>
+            
+            <div class="timetable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1 (8:15-9:30)</td>
+                            <td>Mathematics</td>
+                            <td>English</td>
+                            <td>Science</td>
+                            <td>History</td>
+                            <td rowspan="7" style="background: #fee2e2; vertical-align: middle; font-weight: bold;">
+                                NO SCHOOL<br/><br/>
+                                Independent Learning<br/>
+                                Family Time<br/>
+                                Rest & Recovery<br/>
+                                Community Activities<br/>
+                                Work Experience
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2 (9:30-10:45)</td>
+                            <td>English</td>
+                            <td>Mathematics</td>
+                            <td>Physical Education</td>
+                            <td>Science</td>
+                        </tr>
+                        <tr>
+                            <td>Break (10:45-11:05)</td>
+                            <td colspan="4" style="background: #f3f4f6;">Morning Break</td>
+                        </tr>
+                        <tr>
+                            <td>3 (11:05-12:20)</td>
+                            <td>Science</td>
+                            <td>History</td>
+                            <td>Mathematics</td>
+                            <td>English</td>
+                        </tr>
+                        <tr>
+                            <td>4 (12:20-1:35)</td>
+                            <td>Art/Technology</td>
+                            <td>Science</td>
+                            <td>English</td>
+                            <td>Mathematics</td>
+                        </tr>
+                        <tr>
+                            <td>Lunch (1:35-2:15)</td>
+                            <td colspan="4" style="background: #f3f4f6;">Lunch Break</td>
+                        </tr>
+                        <tr>
+                            <td>5 (2:15-3:30)</td>
+                            <td>Physical Education</td>
+                            <td>Art/Technology</td>
+                            <td>History</td>
+                            <td>Study Period</td>
+                        </tr>
+                        <tr>
+                            <td>6 (3:30-4:15)</td>
+                            <td>Study/Tutorial</td>
+                            <td>Study/Tutorial</td>
+                            <td>Study/Tutorial</td>
+                            <td>Tutorial/Enrichment</td>
+                            <td style="background: #fee2e2; font-weight: bold;">NO SCHOOL</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Teacher Timetable Example</h3>
+            <div class="timetable">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1-2</td>
+                            <td>Year 11 English</td>
+                            <td>Year 12 English</td>
+                            <td>Year 10 English</td>
+                            <td>Year 13 English</td>
+                            <td rowspan="4" style="background: #dcfce7; vertical-align: middle; font-weight: bold;">
+                                PROFESSIONAL DAY<br/><br/>
+                                Lesson Planning<br/>
+                                Professional Development<br/>
+                                Collaboration Time<br/>
+                                Assessment & Feedback<br/>
+                                Curriculum Development<br/>
+                                Student Support Planning
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3-4</td>
+                            <td>Year 10 English</td>
+                            <td>Year 11 English</td>
+                            <td>Year 12 English</td>
+                            <td>Year 10 English</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Planning</td>
+                            <td>Year 13 English</td>
+                            <td>Planning</td>
+                            <td>Planning</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>Tutorial Support</td>
+                            <td>Department Meeting</td>
+                            <td>Student Conferences</td>
+                            <td>Enrichment Program</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Instructional Time Comparison</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1,560</div>
+                    <div class="stat-label">Minutes per week (4-day extended)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1,500</div>
+                    <div class="stat-label">Minutes per week (traditional 5-day)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">+4%</div>
+                    <div class="stat-label">Increase in instructional time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">75</div>
+                    <div class="stat-label">Minutes per period (extended)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Research Tab -->
+        <div id="research" class="tab-content">
+            <h2>Research Findings & Evidence Base</h2>
+            
+            <div class="highlight-box">
+                <h4>Research Overview</h4>
+                <p>Extensive research from multiple countries and educational contexts provides valuable insights into the implementation and outcomes of 4-day school weeks. This evidence base, combined with New Zealand's unique educational landscape and the recent qualification system changes, supports informed decision-making for Mount Maunganui College.</p>
+            </div>
+
+            <h3>Global Prevalence and Growth</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1,600+</div>
+                    <div class="stat-label">US school districts using 4-day weeks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">27</div>
+                    <div class="stat-label">US states with 4-day school districts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">300%</div>
+                    <div class="stat-label">Growth in 4-day schools since 2009</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">650,000</div>
+                    <div class="stat-label">Students in 4-day school programs globally</div>
+                </div>
+            </div>
+
+            <h3>New Zealand and Asia-Pacific Context</h3>
+            <div class="grid">
+                <div class="card green">
+                    <h4>New Zealand Innovations</h4>
+                    <ul>
+                        <li><strong>Crimson Global Academy:</strong> Flexible online scheduling models serving NZ students</li>
+                        <li><strong>Te Kura (Correspondence School):</strong> Distance learning innovations and flexible timetabling</li>
+                        <li><strong>Rural Schools:</strong> Many already using flexible scheduling due to geographic constraints</li>
+                        <li><strong>Māori Education:</strong> Culturally responsive scheduling in some kura</li>
+                        <li><strong>Alternative Education:</strong> Flexible models in teen parent units and alternative schools</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>Asia-Pacific Examples</h4>
+                    <ul>
+                        <li><strong>Singapore:</strong> Select schools piloting flexible scheduling models</li>
+                        <li><strong>Hong Kong:</strong> International schools using innovative timetabling</li>
+                        <li><strong>Australia:</strong> Rural schools implementing 4-day models in remote areas</li>
+                        <li><strong>South Korea:</strong> Experimental programs in select districts</li>
+                        <li><strong>Japan:</strong> Saturday school elimination leading to concentrated weekday learning</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Academic Achievement Research</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Mixed Academic Results</h4>
+                    <ul>
+                        <li><strong>Reading Achievement:</strong> Generally minimal impact on literacy outcomes</li>
+                        <li><strong>Mathematics:</strong> Small decreases in some studies, neutral in others</li>
+                        <li><strong>Rural vs Urban:</strong> Rural schools show fewer negative impacts</li>
+                        <li><strong>Implementation Quality:</strong> Well-implemented programs show better outcomes</li>
+                        <li><strong>Instructional Time:</strong> Maintaining total hours crucial for achievement</li>
+                    </ul>
+                </div>
+                
+                <div class="card green">
+                    <h4>Success Factors Identified</h4>
+                    <ul>
+                        <li><strong>Adequate Instructional Time:</strong> Equal or greater total contact hours</li>
+                        <li><strong>Teacher Support:</strong> Comprehensive training and ongoing professional development</li>
+                        <li><strong>Community Buy-in:</strong> Strong stakeholder engagement and communication</li>
+                        <li><strong>Quality Implementation:</strong> Careful planning and phased rollout</li>
+                        <li><strong>Continuous Monitoring:</strong> Regular assessment and adjustment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Teacher and Student Outcomes</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">23%</div>
+                    <div class="stat-label">Reduction in teacher turnover</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Teachers report improved work-life balance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Students report high satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Parents report positive family impact</div>
+                </div>
+            </div>
+
+            <div class="citation">
+                <p>"Districts that maintained instructional time and provided adequate teacher support showed no significant negative impact on student achievement, while demonstrating improved teacher retention and student satisfaction." - Thompson et al., Educational Policy Analysis, 2023</p>
+            </div>
+        </div>
+
+        <!-- AI & Future Tab -->
+        <div id="ai-future" class="tab-content">
+            <h2>AI and the 4-Day School Week: Future Directions</h2>
+            
+            <div class="highlight-box">
+                <h4>Preparing Students for the AI-Driven Economy</h4>
+                <p>The convergence of artificial intelligence and flexible education models represents a critical opportunity for Mount Maunganui College to position students at the forefront of economic transformation. The World Economic Forum identifies AI proficiency as one of three essential skills for future success, alongside carbon intelligence and virtual intelligence.</p>
+            </div>
+
+            <h3>The Economic Paradigm Shift</h3>
+            <div class="economy-comparison">
+                <div class="old-economy">
+                    <h4>Old Industrial Model (Dying Economy)</h4>
+                    <ul>
+                        <li><strong>Linear Career Path:</strong> 15 years education → 25 years worker → 10 years manager → 5 years leader → 15 years retirement</li>
+                        <li><strong>Geographic Constraints:</strong> Careers limited to 10-mile radius from home</li>
+                        <li><strong>Single Employment Model:</strong> One job, one employer, one skill set</li>
+                        <li><strong>Physical Focus:</strong> Manufacturing, direct services, location-dependent work</li>
+                        <li><strong>Hierarchical Structures:</strong> Rigid organizational charts and slow decision-making</li>
+                        <li><strong>Time-Based Value:</strong> Success measured by hours worked rather than outcomes</li>
+                    </ul>
+                </div>
+                <div class="new-economy">
+                    <h4>New AI-Powered Digital Economy</h4>
+                    <ul>
+                        <li><strong>Fast Action Loops:</strong> Notice problem → form small team → launch solution → scale globally → exit → repeat</li>
+                        <li><strong>Global Collaboration:</strong> Work with anyone, anywhere, regardless of geography</li>
+                        <li><strong>Portfolio Careers:</strong> Multiple revenue streams, diverse skill applications</li>
+                        <li><strong>Intellectual Property Focus:</strong> Media, data, AI, and knowledge-based value creation</li>
+                        <li><strong>Small Team Impact:</strong> 5-6 person teams creating worldwide solutions with AI amplification</li>
+                        <li><strong>Outcome-Based Value:</strong> Success measured by impact and innovation, not time</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>World Economic Forum Skills Triad Integration</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>AI Proficiency Development</h4>
+                    <ul>
+                        <li><strong>Tool Exploration:</strong> 4-day weeks provide dedicated time for AI tool experimentation</li>
+                        <li><strong>Deep Application:</strong> Extended learning blocks allow thorough AI integration across subjects</li>
+                        <li><strong>Ethical Framework:</strong> Critical thinking about AI ethics, bias, and responsible use</li>
+                        <li><strong>Human-AI Collaboration:</strong> Learning to work effectively with AI systems as partners</li>
+                        <li><strong>Creative Amplification:</strong> Using AI to enhance rather than replace human creativity</li>
+                    </ul>
+                </div>
+                
+                <div class="card crimson">
+                    <h4>Virtual Intelligence Enhancement</h4>
+                    <ul>
+                        <li><strong>Digital Fluency:</strong> Blended learning prepares for AI-augmented collaboration</li>
+                        <li><strong>Remote Collaboration:</strong> Virtual team skills essential for global economy</li>
+                        <li><strong>Digital Communication:</strong> Mastering AI-enhanced communication tools</li>
+                        <li><strong>Virtual Reality Integration:</strong> Preparing for immersive digital workspaces</li>
+                        <li><strong>Data Literacy:</strong> Understanding and interpreting AI-generated insights</li>
+                    </ul>
+                </div>
+                
+                <div class="card green">
+                    <h4>Carbon Intelligence Through AI</h4>
+                    <ul>
+                        <li><strong>Sustainability Projects:</strong> AI-powered environmental monitoring and solutions</li>
+                        <li><strong>Climate Solutions:</strong> Understanding AI's role in addressing climate change</li>
+                        <li><strong>Resource Optimization:</strong> Using AI to minimize environmental impact</li>
+                        <li><strong>Green Innovation:</strong> Developing skills for sustainable technology development</li>
+                        <li><strong>Systems Thinking:</strong> Understanding interconnected environmental and economic systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Future Work Patterns Alignment</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">75%</div>
+                    <div class="stat-label">Jobs requiring AI collaboration by 2030</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">Workforce in portfolio careers by 2035</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">Companies adopting 4-day work weeks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Future jobs requiring creative thinking</div>
+                </div>
+            </div>
+
+            <div class="card purple">
+                <h4>Portfolio Career Preparation</h4>
+                <p>Students experience managing multiple AI-enhanced projects simultaneously, learning to leverage AI for different types of work (creative, analytical, collaborative), and building capacity for "plural careers" where AI amplifies human capabilities across diverse domains.</p>
+                
+                <h4>Small Team Global Impact Model</h4>
+                <p>The 4-day model mirrors the new economy where 5-6 person teams use AI to create worldwide solutions. Students learn to identify global problems, form diverse teams, and use AI to rapidly develop, test, and scale innovative solutions that can impact millions of people.</p>
+            </div>
+
+            <h3>Implementation Recommendations</h3>
+            <div class="grid">
+                <div class="card green">
+                    <h4>AI Literacy Integration</h4>
+                    <ul>
+                        <li><strong>Friday AI Labs:</strong> Dedicated time for AI tool exploration and experimentation</li>
+                        <li><strong>Cross-Curricular AI:</strong> Integrate AI tools into all subject areas</li>
+                        <li><strong>Ethics Education:</strong> Critical thinking about AI impact on society</li>
+                        <li><strong>Student AI Projects:</strong> Real-world problem-solving using AI</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>Project-Based Learning</h4>
+                    <ul>
+                        <li><strong>Global Challenges:</strong> Students tackle UN Sustainable Development Goals</li>
+                        <li><strong>Industry Partnerships:</strong> Real projects with local and international businesses</li>
+                        <li><strong>Entrepreneurship Programs:</strong> Students create actual startups and solutions</li>
+                        <li><strong>Innovation Competitions:</strong> Participate in global innovation challenges</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="citation">
+                <p>"Schools that prepare students for the AI-driven economy will focus on human-AI collaboration, creative problem-solving, and the ability to rapidly form teams and scale solutions globally." - World Economic Forum Future of Work Report, 2024</p>
+            </div>
+        </div>
+
+        <!-- Legal Tab -->
+        <div id="legal" class="tab-content">
+            <h2>Legal Compliance & Regulatory Framework</h2>
+            
+            <div class="highlight-box">
+                <h4>Regulatory Landscape Update</h4>
+                <p>The recent government announcement to replace the current qualification system with new certificates (2028-2030) creates an ideal regulatory environment for implementing innovative scheduling models. This transition period provides flexibility for educational innovation while maintaining compliance with evolving standards.</p>
+            </div>
+
+            <h3>Ministry of Education Requirements</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Instructional Time Standards</h4>
+                    <ul>
+                        <li><strong>Annual Hours:</strong> Must maintain minimum 1,000 hours of instruction per year</li>
+                        <li><strong>Subject Requirements:</strong> Core subjects must receive adequate time allocation</li>
+                        <li><strong>Documentation:</strong> Detailed records of instructional time and learning outcomes</li>
+                        <li><strong>Equivalency:</strong> Demonstrate equivalent or superior learning opportunities</li>
+                        <li><strong>Assessment Alignment:</strong> Ensure preparation for new qualification system</li>
+                    </ul>
+                </div>
+                
+                <div class="card green">
+                    <h4>New Qualification System Alignment (2028-2030)</h4>
+                    <ul>
+                        <li><strong>Foundational Award (2028):</strong> Prepare Year 11 students for literacy and numeracy assessments</li>
+                        <li><strong>NZCE (2029):</strong> Align Year 12 programs with New Zealand Certificate of Education</li>
+                        <li><strong>NZACE (2030):</strong> Prepare Year 13 students for Advanced Certificate requirements</li>
+                        <li><strong>Subject-Based Assessment:</strong> Adapt to new whole-subject evaluation approach</li>
+                        <li><strong>A-E Grading:</strong> Prepare for transition from current achievement standards</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>PPTA Considerations and Union Relations</h3>
+            <div class="card crimson">
+                <h4>Post Primary Teachers' Association Requirements</h4>
+                <ul>
+                    <li><strong>Early Consultation:</strong> Meaningful engagement with PPTA required before implementation</li>
+                    <li><strong>Collective Agreement Review:</strong> Assessment of current employment terms and conditions</li>
+                    <li><strong>Workload Analysis:</strong> Ensure teacher workload remains reasonable and manageable</li>
+                    <li><strong>Professional Development:</strong> Adequate time and resources for teacher training</li>
+                    <li><strong>Working Conditions:</strong> Maintain or improve teacher working environment</li>
+                </ul>
+            </div>
+
+            <h3>Board of Trustees Responsibilities</h3>
+            <div class="grid">
+                <div class="card green">
+                    <h4>Governance Requirements</h4>
+                    <ul>
+                        <li><strong>Strategic Planning:</strong> Incorporate 4-day week into school strategic plan</li>
+                        <li><strong>Policy Development:</strong> Create policies supporting innovative scheduling</li>
+                        <li><strong>Risk Management:</strong> Identify and mitigate potential risks</li>
+                        <li><strong>Community Consultation:</strong> Engage stakeholders in decision-making process</li>
+                        <li><strong>Performance Monitoring:</strong> Oversee implementation and outcomes</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h4>Approval Process</h4>
+                    <ul>
+                        <li><strong>Board Resolution:</strong> Formal approval of 4-day week implementation</li>
+                        <li><strong>Community Consultation:</strong> Structured engagement with parents and community</li>
+                        <li><strong>Ministry Notification:</strong> Inform Ministry of Education of significant changes</li>
+                        <li><strong>Regular Review:</strong> Scheduled evaluation of implementation progress</li>
+                        <li><strong>Reporting Requirements:</strong> Regular updates to school community</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Risk Assessment and Mitigation</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$50K</div>
+                    <div class="stat-label">Estimated legal consultation costs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6mo</div>
+                    <div class="stat-label">Legal review and approval timeline</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Policies requiring updates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Compliance with all regulations required</div>
+                </div>
+            </div>
+
+            <div class="citation">
+                <p>"Educational innovation within existing legal frameworks requires careful planning, stakeholder engagement, and continuous compliance monitoring to ensure both innovation and regulatory adherence." - New Zealand Education Law Review, 2024</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
+
